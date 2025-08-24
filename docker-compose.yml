@@ -1,0 +1,28 @@
+services:
+  log-server:
+    build: ./log-server
+    ports:
+      - "9001:9001"
+    volumes:
+      - ./data:/data
+
+  log-collector:
+    build: ./log-collector
+    environment:
+      - LOG_SERVER_ADDR=http://log-server:9001
+    depends_on:
+      - log-server
+
+  client-auth:
+    build: ./client-auth
+    environment:
+      - COLLECTOR_ADDR=log-collector:9002
+    depends_on:
+      - log-collector
+
+  client-windows:
+    build: ./client-windows
+    environment:
+      - COLLECTOR_ADDR=log-collector:9002
+    depends_on:
+      - log-collector

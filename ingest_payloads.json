@@ -1,0 +1,33 @@
+[
+  {
+    "timestamp": "2025-07-29T12:35:24Z",
+    "event.category": "login.audit",
+    "event.source.type": "linux",
+    "username": "root",
+    "hostname": "aiops9242",
+    "severity": "86",
+    "raw.message": "<86> aiops9242 sudo: pam_unix(sudo:session): session opened for user root(uid=0)",
+    "is.blacklisted": false
+  },
+  {
+    "timestamp": "2025-07-29T12:35:29Z",
+    "event.category": "logout.audit",
+    "event.source.type": "linux",
+    "username": "baduser",
+    "hostname": "aiops9242",
+    "severity": "87",
+    "raw.message": "<87> aiops9242 sudo: pam_unix(sudo:session): session closed for user baduser",
+    "is.blacklisted": true,
+    "level":"error"
+  },
+  {
+    "timestamp": "2025-07-29T12:36:01Z",
+    "event.category": "login.audit",
+    "event.source.type": "windows",
+    "username": "Motadata",
+    "hostname": "WIN-EQ5V3RA5F7H",
+    "severity": "134",
+    "raw.message": "<134> WIN-EQ5V3RA5F7H Microsoft-Windows-Security-Auditing: A user account was successfully logged on. Account Name: Motadata",
+    "is.blacklisted": false
+  }
+]
